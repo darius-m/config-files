@@ -6,7 +6,7 @@ setlocal et
 setlocal expandtab
 setlocal spell
 setlocal spelllang=en_gb
-syntax spell toplevel
+setlocal colorcolumn=101
 
 nnoremap <leader>nf lB"nyEi\noten{<esc>Ea}{""}<esc>h"nPhz=
 nnoremap <leader>nn lBi\noten{<esc>Ea}{}<esc>i

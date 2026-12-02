@@ -4,9 +4,6 @@ set encoding=utf-8
 syntax on
 set synmaxcol=600
 
-" Add modeline functionality -- it's disabled by default on some distros
-set modeline
-
 filetype plugin indent on
 
 " Custom filetypes per extension. Not sure this is the recommended way to do it.
@@ -16,36 +13,17 @@ autocmd BufRead,BufNewFile *.cool setlocal ft=cool
 autocmd BufRead,BufNewFile *.cl setlocal ft=cool
 autocmd BufRead,BufNewFile *.miC setlocal ft=C
 autocmd BufRead,BufNewFile *.g setlocal ft=antlr
+autocmd BufRead,BufNewFile *.mdx setlocal ft=markdown
 autocmd BufRead,BufNewFile *.rkt setlocal ft=scheme
 autocmd BufRead,BufNewFile *.[sS] setlocal ft=asm
 autocmd BufRead,BufNewFile Makefile.* setlocal ft=make
 autocmd BufRead,BufNewFile SConstruct* setlocal ft=python tw=0
 autocmd BufRead,BufNewFile SConscript* setlocal ft=python tw=0
 
-" Use vundle for plugin management
 set nocompatible
-"filetype off
-" You will need to install Vundle
-"set rtp+=~/.vim/bundle/Vundle.vim
-"call vundle#begin()
 
-"Plugin 'Valloric/YouCompleteMe'
-
-"Plugin 'ap/vim-css-color'
-"
-"let s:use_ansible_vim = 1
-"if (s:use_ansible_vim == 1)
-"	Plugin 'pearofducks/ansible-vim'
-"
-"	let g:ansible_unident_after_newline = 1
-"	let g:ansible_attribute_highlight = "ab"
-"	let g:ansible_name_highlight = "b"
-"	let g:ansible_extra_keywords_highlight = 1
-"endif
-"
-"call vundle#end()
-" vundle end
-" Done youcompleteme
+" Disable modeline functionality. Options can be set manually
+set nomodeline
 
 set autowrite
 set nowrap
@@ -60,6 +38,8 @@ set wildmenu
 " recursively
 nnoremap <silent><leader>l :lgrep <C-R>=expand("<cword>")<CR> -nr .<CR><CR>
 nnoremap <leader>w :lw<CR>
+nnoremap <leader>n :lnext<CR>
+nnoremap <leader>p :lprevious<CR>
 
 " More tabs -- we have enough memory.
 set tabpagemax=20
@@ -90,10 +70,6 @@ nnoremap <silent><leader>, :noh<cr>
 
 " Required for kitty proper colors - https://github.com/kovidgoyal/kitty/issues/108
 let &t_ut=''
-
-" Fold methods and structures automatically
-set foldlevel=7
-set foldmethod=syntax
 
 map , <leader>
 " Go to previous buffer when deleting the buffer in stead of killing the

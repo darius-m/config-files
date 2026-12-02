@@ -4,4 +4,5 @@ setlocal sts=2
 setlocal expandtab
 
 setlocal spell
-setlocal tw=80
+setlocal tw=1000
+setlocal wrap linebreak
